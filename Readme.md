@@ -123,7 +123,7 @@ docker compose ps        # postgres should show "healthy"
 ### 2. Create the schemas and views
 
 ```bash
-docker exec -i projet_ETL psql -U warehouse -d warehouse_db < sql/01_schema.sql
+docker exec -i projet_ETL psql -U warehouse -d warehouse_db < sql/schema.sql
 ```
 
 ### 3. Install Java 17 and PDI
@@ -145,7 +145,7 @@ staging, truncate, dimensions, fact.
 ### 5. Create the dashboard views
 
 ```bash
-docker exec -i projet_ETL psql -U warehouse -d warehouse_db < sql/02_views.sql
+docker exec -i projet_ETL psql -U warehouse -d warehouse_db < sql/views.sql
 ```
 
 ### 6. Build the dashboard in Superset
