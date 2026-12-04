@@ -1,5 +1,4 @@
 -- Olist ETL: staging + star schema
--- Run: docker exec -i projet_ETL psql -U warehouse -d warehouse_db < sql/01_schema.sql
 
 CREATE SCHEMA IF NOT EXISTS staging;
 CREATE SCHEMA IF NOT EXISTS dw;
@@ -160,7 +159,7 @@ CREATE TABLE IF NOT EXISTS dw.fact_order_items (
     PRIMARY KEY (order_id, order_item_id)
 );
 
--- indexes on foreign keys (speeds up Superset queries)
+-- indexes on foreign keys
 CREATE INDEX IF NOT EXISTS idx_fact_customer  ON dw.fact_order_items (customer_key);
 CREATE INDEX IF NOT EXISTS idx_fact_product   ON dw.fact_order_items (product_key);
 CREATE INDEX IF NOT EXISTS idx_fact_seller    ON dw.fact_order_items (seller_key);
